@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PRIME AGENCE — Agence Social Media & Marketing Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;700;800;900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --bg:#fff;--bg-s:#f5f5f4;--dark:#0c0a09;--dark2:#1c1917;--dark3:#292524;
+      --g100:#f5f5f4;--g200:#e7e5e4;--g300:#d6d3d1;--g400:#a8a29e;--g500:#78716c;--g600:#57534e;
+      --border:#e7e5e4;--t1:#0c0a09;--t2:#57534e;--t3:#78716c;--t4:#a8a29e;
+      --c:1200px;--p:clamp(20px,4vw,48px);--s:clamp(80px,10vw,140px);
+      --ease:cubic-bezier(.16,1,.3,1);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--t1);overflow-x:hidden;line-height:1.6}
+    a{text-decoration:none;color:inherit}
+    img{display:block;max-width:100%}
+
+    /* GRAIN */
+    .grain{position:fixed;inset:0;z-index:999;pointer-events:none;opacity:.35;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");}
+
+    /* CONTAINER */
+    .w{max-width:var(--c);margin:0 auto;padding:0 var(--p)}
+
+    /* FADE UP */
+    .fu{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+    .fu.v{opacity:1;transform:none}
+    .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+    /* PILL */
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:7px 16px 7px 12px;border-radius:100px;background:rgba(12,10,9,.07);font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:20px}
+    .pill i{width:7px;height:7px;border-radius:50%;background:var(--t1);flex-shrink:0}
+    .pill.wh{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);color:#fff}
+    .pill.wh i{background:#fff}
+
+    /* HEADING MIX */
+    .hm{font-family:'Outfit',sans-serif;font-weight:900;letter-spacing:-.04em;line-height:1}
+    .hm em{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;letter-spacing:-.02em}
+    .disp{font-size:clamp(3rem,6vw,5.5rem)}
+    .h2{font-size:clamp(1.8rem,3.5vw,3rem)}
+
+    /* ══════════ NAV ══════════ */
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+    .nav-in{max-width:var(--c);margin:0 auto;padding:0 var(--p);height:60px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .nav-logo{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:900;letter-spacing:-.02em;display:flex;align-items:center;gap:7px}
+    .nav-logo svg{width:20px;height:20px}
+    .nav-links{display:flex;align-items:center;gap:4px;list-style:none}
+    .nav-links a{font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);padding:6px 10px;border-radius:6px;transition:color .2s,background .2s}
+    .nav-links a:hover{color:var(--t1);background:var(--g100)}
+    .nav-r{display:flex;align-items:center;gap:12px}
+    .nav-mb{font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);transition:color .2s}
+    .nav-mb:hover{color:var(--t1)}
+    .btn-dk{background:var(--dark);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:10px 18px;border-radius:100px;border:none;cursor:pointer;transition:opacity .2s,transform .2s;display:inline-flex;align-items:center;gap:6px}
+    .btn-dk:hover{opacity:.8;transform:translateY(-1px)}
+    .btn-ol{background:transparent;color:var(--t1);font-size:.75rem;font-weight:600;padding:10px 20px;border-radius:100px;border:1.5px solid var(--g300);cursor:pointer;transition:border-color .2s,background .2s,transform .2s;display:inline-flex;align-items:center;gap:6px}
+    .btn-ol:hover{border-color:var(--dark);background:var(--g100);transform:translateY(-1px)}
+
+    /* ══════════ HERO ══════════ */
+    #hero{position:relative;padding-top:130px;padding-bottom:var(--s);overflow:hidden}
+    .blob1{position:absolute;top:-20%;right:-10%;width:60vw;height:60vw;max-width:800px;max-height:800px;border-radius:50%;background:radial-gradient(circle,rgba(12,10,9,.06) 0%,transparent 70%);pointer-events:none;z-index:0}
+    .blob2{position:absolute;bottom:-30%;left:-15%;width:50vw;height:50vw;max-width:600px;max-height:600px;border-radius:50%;background:radial-gradient(circle,rgba(120,113,108,.05) 0%,transparent 70%);pointer-events:none;z-index:0}
+    .hero-wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:0;overflow:hidden}
+    .hero-wm svg{width:75%;height:auto;opacity:.035}
+    #hero .w{position:relative;z-index:2}
+    .hero-h1{font-family:'Outfit',sans-serif;font-size:clamp(3.5rem,7vw,6.5rem);font-weight:900;letter-spacing:-.05em;line-height:.92;text-transform:uppercase;margin-bottom:28px}
+    .hero-h1 .g{color:var(--g300)}
+    .hero-sub{font-size:clamp(.95rem,1.2vw,1.15rem);color:var(--t2);max-width:460px;line-height:1.65;margin-bottom:40px}
+    .hero-ctas{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:80px}
+    /* stats bar */
+    .sbar{background:var(--dark);border-radius:20px;padding:36px 40px;display:grid;grid-template-columns:repeat(4,1fr)}
+    .sbar-i{display:flex;flex-direction:column;gap:8px;padding:0 32px;border-right:1px solid var(--dark3)}
+    .sbar-i:first-child{padding-left:0}
+    .sbar-i:last-child{border-right:none}
+    .sbar-v{font-family:'Outfit',sans-serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:900;letter-spacing:-.04em;color:#fff}
+    .sbar-l{font-size:.63rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--g500)}
+
+    /* ══════════ BRANDS ══════════ */
+    .brands{background:var(--dark);padding:clamp(40px,6vw,64px) 0;overflow:hidden}
+    .brands-h{text-align:center;font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(.9rem,1.2vw,1.1rem);color:rgba(255,255,255,.6);letter-spacing:.02em;margin-bottom:clamp(20px,3vw,32px)}
+    .brands-rows{display:flex;flex-direction:column;gap:clamp(12px,2vw,20px);position:relative}
+    .fl,.fr{position:absolute;top:0;bottom:0;width:clamp(60px,10vw,140px);z-index:2;pointer-events:none}
+    .fl{left:0;background:linear-gradient(to right,var(--dark),transparent)}
+    .fr{right:0;background:linear-gradient(to left,var(--dark),transparent)}
+    .brow{overflow:hidden}
+    .btrack{display:inline-flex;align-items:center;gap:clamp(40px,6vw,80px);white-space:nowrap}
+    .btrack--l{animation:bL 30s linear infinite}
+    .btrack--r{animation:bR 30s linear infinite}
+    @keyframes bL{0%{transform:translateX(0)}100%{transform:translateX(-33.333%)}}
+    @keyframes bR{0%{transform:translateX(-33.333%)}100%{transform:translateX(0)}}
+    .btrack:hover{animation-play-state:paused}
+    .b-logo{height:55px;width:auto;max-width:160px;object-fit:contain;filter:brightness(0) invert(1);opacity:.55;transition:opacity .3s}
+    .b-logo:hover{opacity:1}
+    .b-logo.color{filter:none}
+
+    /* ══════════ SERVICES ══════════ */
+    #services{padding:var(--s) 0}
+    .sv-head{margin-bottom:72px}
+    .sv-sub{font-size:clamp(.95rem,1.1vw,1.1rem);color:var(--t2);margin-top:16px;max-width:500px;line-height:1.65}
+    .sv-grid{display:flex;flex-direction:column;gap:12px}
+    /* base card */
+    .sc{border-radius:20px;overflow:hidden;position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:320px}
+    .sc.lt{background:var(--bg);border:1px solid var(--border)}
+    .sc.dk{background:var(--dark)}
+    .sc-c{padding:40px;display:flex;flex-direction:column;gap:14px;position:relative;z-index:2}
+    .sc-p{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .sc.lt .sc-p{background:var(--g100)}
+    .sc.dk .sc-p{background:var(--dark2)}
+    .sc-num{font-family:'Outfit',sans-serif;font-size:3.5rem;font-weight:900;letter-spacing:-.06em;line-height:1;opacity:.1}
+    .sc.dk .sc-num{color:#fff}
+    .sc-ico{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+    .sc.lt .sc-ico{background:var(--g100)}
+    .sc.dk .sc-ico{background:rgba(255,255,255,.1)}
+    .sc-top{display:flex;align-items:center;gap:12px}
+    .sc-title{font-family:'Outfit',sans-serif;font-size:clamp(1.4rem,2.5vw,2rem);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+    .sc.dk .sc-title{color:#fff}
+    .sc-desc{font-size:.88rem;line-height:1.65;max-width:400px}
+    .sc.lt .sc-desc{color:var(--t2)}
+    .sc.dk .sc-desc{color:var(--g400)}
+    .sc-tags{display:flex;gap:8px;flex-wrap:wrap}
+    .sc-tag{padding:6px 14px;border-radius:100px;font-size:.7rem;font-weight:600}
+    .sc.lt .sc-tag{background:rgba(12,10,9,.07);color:var(--t1)}
+    .sc.dk .sc-tag{background:rgba(255,255,255,.1);color:#fff}
+    .sc-stat-v{font-family:'Outfit',sans-serif;font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:900;letter-spacing:-.04em;line-height:1}
+    .sc.lt .sc-stat-v{color:var(--t1)}
+    .sc.dk .sc-stat-v{color:#fff}
+    .sc-stat-l{font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
+    .sc.lt .sc-stat-l{color:var(--t3)}
+    .sc.dk .sc-stat-l{color:var(--g500)}
+    .sc-wm{position:absolute;right:-5%;bottom:-20%;font-family:'Outfit',sans-serif;font-size:11rem;font-weight:900;color:rgba(255,255,255,.05);letter-spacing:-.06em;line-height:1;pointer-events:none;white-space:nowrap}
+    .sc-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .sc.half{grid-template-columns:1fr;min-height:380px}
+    /* platform logos grid */
+    .pl-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .pl-item{width:40px;height:40px;border-radius:50%;overflow:hidden;flex-shrink:0}
+    .pl-item img{width:100%;height:100%;object-fit:cover}
+    /* phone mockups */
+    .phones{display:flex;align-items:flex-end;justify-content:center;padding:24px 16px;position:relative;height:100%;min-height:220px}
+    .ph{position:absolute;width:94px;height:164px;border-radius:14px;overflow:hidden;border:3px solid rgba(255,255,255,.95);box-shadow:0 8px 24px rgba(0,0,0,.15);transition:transform .4s var(--ease)}
+    .ph:nth-child(1){left:10%;transform:rotate(-12deg) translateY(4px);z-index:1}
+    .ph:nth-child(2){left:50%;transform:translateX(-50%) rotate(2deg) translateY(-12px);z-index:3}
+    .ph:nth-child(3){right:10%;transform:rotate(12deg) translateY(4px);z-index:1}
+    .ph img{width:100%;height:100%;object-fit:cover;display:block}
+    .phones:hover .ph:nth-child(1){transform:rotate(-15deg) translateY(-4px)}
+    .phones:hover .ph:nth-child(2){transform:translateX(-50%) rotate(2deg) translateY(-18px) scale(1.05)}
+    .phones:hover .ph:nth-child(3){transform:rotate(15deg) translateY(-4px)}
+    /* video phones (UGC) */
+    .vph{position:absolute;border-radius:14px;overflow:hidden;border:3px solid rgba(255,255,255,.95);box-shadow:0 8px 24px rgba(0,0,0,.15);transition:transform .4s var(--ease)}
+    .vph:nth-child(1){width:100px;height:170px;left:5%;transform:rotate(-10deg) translateY(6px);z-index:1}
+    .vph:nth-child(2){width:110px;height:185px;left:50%;transform:translateX(-50%) rotate(2deg) translateY(-10px);z-index:3}
+    .vph:nth-child(3){width:100px;height:170px;right:5%;transform:rotate(10deg) translateY(6px);z-index:1}
+    .vph video{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* ══════════ RESULTS ══════════ */
+    #results{padding:var(--s) 0}
+    .rc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .rcard{border-radius:20px;padding:40px;display:flex;flex-direction:column;gap:18px;min-height:320px;position:relative;overflow:hidden}
+    .rcard.dk{background:var(--dark)}
+    .rcard.lt{background:var(--g100);border:1px solid var(--border)}
+    .rc-big{font-family:'Outfit',sans-serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:900;letter-spacing:-.05em;line-height:1}
+    .rcard.dk .rc-big{color:#fff}
+    .rcard.lt .rc-big{color:var(--t1)}
+    .rc-lbl{font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-top:-6px}
+    .rcard.dk .rc-lbl{color:var(--g500)}
+    .rcard.lt .rc-lbl{color:var(--t3)}
+    .rc-q{font-size:.88rem;line-height:1.7;font-style:italic;flex:1}
+    .rcard.dk .rc-q{color:rgba(255,255,255,.72)}
+    .rcard.lt .rc-q{color:var(--t2)}
+    .rc-bot{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+    .rc-av{display:flex;align-items:center;gap:12px}
+    .rc-ava{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;flex-shrink:0}
+    .rcard.dk .rc-ava{background:var(--dark3);color:#fff}
+    .rcard.lt .rc-ava{background:var(--g200);color:var(--t1)}
+    .rc-name{font-size:.82rem;font-weight:700}
+    .rc-role{font-size:.72rem}
+    .rcard.dk .rc-name{color:#fff}
+    .rcard.dk .rc-role{color:var(--g500)}
+    .rcard.lt .rc-name{color:var(--t1)}
+    .rcard.lt .rc-role{color:var(--t3)}
+    .rc-stars{color:#f59e0b;font-size:.9rem;letter-spacing:1px}
+    .rc-wm{position:absolute;right:-10px;bottom:-24px;font-family:'Outfit',sans-serif;font-size:7rem;font-weight:900;color:rgba(255,255,255,.04);letter-spacing:-.06em;line-height:1;pointer-events:none;white-space:nowrap}
+
+    /* ══════════ INTEGRATIONS ══════════ */
+    #integrations{padding:var(--s) 0;background:var(--dark);position:relative;overflow:hidden;text-align:center}
+    .int-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+    #integrations .w{position:relative;z-index:2}
+    .int-title{color:#fff}
+    .int-desc{font-size:.95rem;color:var(--g400);max-width:520px;margin:16px auto 56px;line-height:1.65}
+    .int-rows{display:flex;flex-direction:column;gap:12px;overflow:hidden;position:relative;margin-bottom:60px}
+    .int-fl,.int-fr{position:absolute;top:0;bottom:0;width:120px;z-index:2;pointer-events:none}
+    .int-fl{left:0;background:linear-gradient(to right,var(--dark),transparent)}
+    .int-fr{right:0;background:linear-gradient(to left,var(--dark),transparent)}
+    .int-tr{display:inline-flex;gap:10px;white-space:nowrap}
+    .int-tr--l{animation:iL 40s linear infinite}
+    .int-tr--r{animation:iR 35s linear infinite}
+    .int-tr--l3{animation:iL 45s linear infinite}
+    @keyframes iL{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+    @keyframes iR{0%{transform:translateX(-50%)}100%{transform:translateX(0)}}
+    .int-tr:hover{animation-play-state:paused}
+    .ic{display:inline-flex;align-items:center;gap:10px;padding:12px 24px;border-radius:12px;background:rgba(255,255,255,.06);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);box-shadow:0 2px 12px rgba(0,0,0,.3);white-space:nowrap;flex-shrink:0;cursor:default;transition:transform .4s var(--ease)}
+    .ic:hover{transform:translateY(-3px)}
+    .ic-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+    .ic span{font-family:'Outfit',sans-serif;font-size:.8rem;font-weight:700;color:rgba(255,255,255,.85);letter-spacing:.02em}
+    .int-stats{display:flex;align-items:center;justify-content:center}
+    .int-st{padding:0 60px;text-align:center}
+    .int-st:first-child{border-right:1px solid var(--dark3)}
+    .int-st-v{font-family:'Outfit',sans-serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:900;letter-spacing:-.05em;color:#fff}
+    .int-st-l{font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--g500);margin-top:6px}
+
+    /* ══════════ PROCESS ══════════ */
+    #process{padding:var(--s) 0;background:var(--bg-s)}
+    .pr-head{text-align:center;margin-bottom:72px}
+    .pr-desc{font-size:.95rem;color:var(--t2);margin:16px auto 0;max-width:440px}
+    .pr-steps{max-width:800px;margin:0 auto;position:relative}
+    .pr-steps::before{content:'';position:absolute;left:30px;top:0;bottom:0;width:2px;background:var(--border);z-index:0}
+    .ps{background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:40px 40px 40px 80px;position:relative;margin-bottom:16px;overflow:hidden}
+    .ps-dot{position:absolute;left:18px;top:40px;width:26px;height:26px;border-radius:50%;background:var(--dark);border:3px solid var(--bg-s);z-index:2}
+    .ps-bgn{position:absolute;left:40px;top:50%;transform:translateY(-50%);font-family:'Outfit',sans-serif;font-size:8rem;font-weight:900;color:var(--g200);letter-spacing:-.06em;line-height:1;pointer-events:none}
+    .ps-inner{position:relative;z-index:2}
+    .ps-n{font-size:.68rem;font-weight:700;letter-spacing:.12em;color:var(--t4);text-transform:uppercase;margin-bottom:12px}
+    .ps-t{font-family:'Outfit',sans-serif;font-size:clamp(1.3rem,2.5vw,1.8rem);font-weight:800;letter-spacing:-.03em;margin-bottom:14px}
+    .ps-p{font-size:.88rem;color:var(--t2);line-height:1.7;max-width:560px;margin-bottom:20px}
+    .ps-tags{display:flex;gap:8px;flex-wrap:wrap}
+    .ps-tag{padding:6px 14px;border-radius:100px;border:1px solid var(--border);font-size:.7rem;font-weight:600;color:var(--t2)}
+
+    /* ══════════ CONTACT ══════════ */
+    #contact{padding:var(--s) 0;background:var(--bg-s)}
+    .co-card{background:var(--bg);border:1px solid var(--border);border-radius:24px;padding:clamp(40px,6vw,72px);max-width:680px;margin:0 auto;text-align:center}
+    .co-title{font-family:'Outfit',sans-serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:900;letter-spacing:-.04em;margin-bottom:14px}
+    .co-desc{font-size:.92rem;color:var(--t2);line-height:1.65;margin-bottom:36px}
+    .co-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+    .co-or{font-size:.72rem;font-weight:600;color:var(--t4);flex-shrink:0}
+    .inp{flex:1;padding:14px 18px;font-size:.9rem;font-family:inherit;border:1.5px solid var(--border);border-radius:12px;background:var(--g100);color:var(--t1);outline:none;transition:border-color .2s,background .2s;width:100%}
+    .inp:focus{border-color:var(--dark);background:#fff}
+    .inp::placeholder{color:var(--t4)}
+    .btn-sub{width:100%;padding:16px;background:var(--dark);color:#fff;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:none;border-radius:100px;cursor:pointer;margin-bottom:12px;transition:opacity .2s,transform .2s}
+    .btn-sub:hover{opacity:.8;transform:translateY(-1px)}
+    .co-note{font-size:.73rem;color:var(--t4);margin-bottom:28px}
+    .or-l{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+    .or-l::before,.or-l::after{content:'';flex:1;height:1px;background:var(--border)}
+    .or-l span{font-size:.7rem;font-weight:600;color:var(--t4)}
+    .btn-wa{width:100%;padding:16px;background:#25d366;color:#fff;font-size:.88rem;font-weight:700;letter-spacing:.02em;border:none;border-radius:100px;cursor:pointer;margin-bottom:32px;display:flex;align-items:center;justify-content:center;gap:10px;transition:opacity .2s,transform .2s}
+    .btn-wa:hover{opacity:.9;transform:translateY(-1px)}
+    .btn-wa svg{width:20px;height:20px;fill:#fff;flex-shrink:0}
+    .badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .badge{background:var(--g100);border-radius:12px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:4px}
+    .badge-ck{font-size:1rem}
+    .badge-t{font-size:.76rem;font-weight:700}
+    .badge-s{font-size:.67rem;color:var(--t3)}
+
+    /* ══════════ FOOTER ══════════ */
+    footer{background:var(--dark);padding:72px 0 40px;position:relative;overflow:hidden}
+    .ft-wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+    .ft-wm span{font-family:'Outfit',sans-serif;font-size:clamp(8rem,18vw,18rem);font-weight:900;letter-spacing:-.06em;color:rgba(255,255,255,.035);line-height:1;text-transform:uppercase;white-space:nowrap}
+    footer .w{position:relative;z-index:2;text-align:center}
+    .ft-logo{font-family:'Outfit',sans-serif;font-size:1.3rem;font-weight:900;color:#fff;display:inline-flex;align-items:center;gap:8px;margin-bottom:8px}
+    .ft-logo svg{width:20px;height:20px;fill:#fff}
+    .ft-tag{font-family:'Instrument Serif',serif;font-style:italic;font-size:1rem;color:var(--g500);margin-bottom:32px}
+    .ft-div{width:100%;height:1px;background:var(--dark3);margin-bottom:32px}
+    .ft-nav{display:flex;align-items:center;justify-content:center;gap:32px;list-style:none;margin-bottom:32px}
+    .ft-nav a{font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--g500);transition:color .2s}
+    .ft-nav a:hover{color:#fff}
+    .ft-ig{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--dark3);color:var(--g500);margin-bottom:40px;transition:border-color .2s,color .2s}
+    .ft-ig:hover{border-color:var(--g500);color:#fff}
+    .ft-copy{font-size:.7rem;color:var(--g600)}
+
+    /* ══════════ RESPONSIVE ══════════ */
+    @media(max-width:900px){
+      .nav-links,.nav-mb{display:none}
+      .sbar{grid-template-columns:repeat(2,1fr);gap:24px;padding:28px 24px}
+      .sbar-i{border-right:none;padding:0}
+      .sbar-i:nth-child(odd){border-right:1px solid var(--dark3);padding-right:20px}
+      .sc{grid-template-columns:1fr}
+      .sc-p{min-height:200px}
+      .sc-row{grid-template-columns:1fr}
+      .rc{grid-template-columns:1fr}
+      .badges{grid-template-columns:1fr}
+    }
+    @media(max-width:600px){
+      .hero-h1{font-size:clamp(2.8rem,10vw,4.5rem)}
+      .int-st{padding:0 28px}
+      .co-row{flex-direction:column}
+      .co-or{display:none}
+    }
+  </style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ══════════ NAV ══════════ -->
+<nav>
+  <div class="nav-in">
+    <a href="#" class="nav-logo">
+      <!-- PRIME P logo SVG -->
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8.5C14.99 3 17 5.01 17 7.5S14.99 12 11.5 12H7v9H3V3zm4 5.5h4.5c.83 0 1.5-.67 1.5-1.5S12.33 5.5 11.5 5.5H7V8.5z"/></svg>
+      PRIME
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#results">Résultats</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-r">
+      <a href="#" class="nav-mb">Espace Membre</a>
+      <a href="#contact" class="btn-dk">Démarrer&nbsp;›</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="hero">
+  <div class="blob1"></div>
+  <div class="blob2"></div>
+  <div class="hero-wm" aria-hidden="true">
+    <!-- PRIME full SVG watermark (from original) -->
+    <svg viewBox="0 0 1152 250" fill="none">
+      <path d="M0.0011371 1.20015C0.667804 3.20015 76.4011 103.733 76.8011 103.333C77.0678 103.067 79.0678 92.8002 81.2011 80.5335C83.3345 68.1335 85.4678 56.9335 85.8678 55.6002C86.5345 53.3335 89.8678 53.2002 145.468 53.6002C210.801 54.0002 209.468 53.8668 216.001 62.9335C220.268 69.0668 220.401 87.3335 216.134 95.3335C212.268 102.533 205.734 108.533 197.734 112.267C191.201 115.333 190.401 115.333 133.468 115.733L75.7345 116.133L75.0678 119.067C73.4678 126.133 53.0678 244 53.0678 246.533C53.0678 249.333 53.4678 249.333 83.4678 249.333H113.868L121.068 208.667L128.401 168H154.401C186.401 168 199.334 166.533 216.001 160.8C232.934 155.067 242.001 149.467 254.268 137.333C270.668 121.067 279.334 102.933 282.401 78.0002C287.468 37.6002 268.134 10.6668 228.534 2.53348C217.201 0.266816 208.668 0 108.001 0C46.4011 0 -0.26553 0.533483 0.0011371 1.20015Z" fill="currentColor"/>
+      <path d="M319.734 0.533C319.734 0.933 311.334 48.667 301.068 106.933C290.668 165.067 281.068 219.6 279.601 228C278.134 236.4 276.668 244.667 276.401 246.4L275.734 249.333L306.668 249.067L337.734 248.667L345.734 204L353.734 159.333H381.068C411.734 159.467 416.001 160.267 422.268 167.333C428.268 174.267 429.734 183.6 427.868 204.667C426.268 224 426.001 236.8 427.201 244.267L428.134 249.333H460.001H492.001L490.801 244.933C489.734 240.667 489.734 232.667 490.668 185.333C491.068 162.533 490.801 160.267 488.268 154.533C484.268 146 478.001 139.333 471.468 136.667L465.868 134.533L475.868 129.733C500.668 117.733 516.934 90.267 517.068 60.4C517.068 29.067 499.868 9.6 466.001 2.533C454.934 0.267 447.334 0 386.801 0C349.868 0 319.734 0.267 319.734 0.533Z" fill="currentColor"/>
+      <path d="M557.736 2.933C557.469 4.667 515.069 246.267 514.402 249.333H544.936C572.936 249.333 575.602 249.2 576.269 246.933C576.669 245.733 619.336 2.933 620.002 0H589.202H558.402L557.736 2.933Z" fill="currentColor"/>
+      <path d="M650.401 1.6C650.401 2.533 607.734 248.133 607.734 248.133C607.734 248.933 620.268 249.2 637.334 249.067L666.934 248.667L700.401 58.667C719.601 -45.333 734.668 0 734.668 100C734.668 189.333 747.734 249.333 761.334 249.333C775.334 249.333 788.401 188 788.401 100C788.401 -2.667 804.134 -47.333 823.334 58.667L856.801 248.667L886.401 249.067C903.468 249.2 916.001 248.933 916.001 248.133C916.001 247.467 873.334 1.6 873.334 0H842.668H812.001L811.334 3.2C811.068 5.067 807.601 26.667 803.868 51.333C800.134 76 795.601 116 793.601 140.667L790.001 185.333L787.068 145.333C785.468 123.6 781.201 78.667 777.734 45.333L771.468 -14.667L765.201 45.333C761.734 78.667 757.468 123.6 755.868 145.333L752.934 185.333L749.334 140.667C747.334 116 742.801 76 739.068 51.333C735.334 26.667 731.868 5.067 731.601 3.2L730.934 0H700.268H669.601L650.401 1.6Z" fill="currentColor"/>
+      <path d="M942.668 2.667C942.401 4.4 932.134 62 920.001 130.667C907.868 199.333 897.201 256.933 896.668 258.933L895.734 262.667H926.401H957.068L965.068 218L973.068 173.333H1028.4H1083.73L1091.73 218L1099.73 262.667H1130.4C1147.46 262.667 1161.06 261.867 1161.06 261.2C1161.06 260 1040.4 2.267 1038.4 0.667C1037.33 -0.267 990.001 0 966.934 0C953.201 0 942.934 1.067 942.668 2.667ZM1013.73 58.667C1019.73 72 1040.67 125.333 1040.67 128C1040.67 129.2 1025.87 130 1011.07 130H981.468L996.534 73.333C1004.8 42.667 1012.13 16.667 1012.4 16.667C1012.67 16.667 1013.07 37.333 1013.73 58.667Z" fill="currentColor"/>
+    </svg>
+  </div>
+  <div class="w">
+    <div class="pill fu"><i></i>PRIME AGENCE</div>
+    <h1 class="hero-h1 fu d1">ON FAIT<br>GRANDIR<br><span class="g">VOTRE BUSINESS</span></h1>
+    <p class="hero-sub fu d2">PRIME transforme votre business en machine à clients.<br>Social media, pub, contenu — on gère tout pour vous.</p>
+    <div class="hero-ctas fu d3">
+      <a href="#contact" class="btn-dk">Booster mon business&nbsp;›</a>
+      <a href="#results" class="btn-ol">Voir les résultats</a>
+    </div>
+    <div class="sbar fu d4">
+      <div class="sbar-i"><span class="sbar-v">+340%</span><span class="sbar-l">Visibilité</span></div>
+      <div class="sbar-i"><span class="sbar-v">200+</span><span class="sbar-l">Marques</span></div>
+      <div class="sbar-i"><span class="sbar-v">+1Md+</span><span class="sbar-l">Vues générées</span></div>
+      <div class="sbar-i"><span class="sbar-v">98%</span><span class="sbar-l">Satisfaction</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ BRANDS MARQUEE ══════════ -->
+<div class="brands">
+  <p class="brands-h">200+ marques accompagnées</p>
+  <div class="brands-rows">
+    <div class="fl"></div><div class="fr"></div>
+    <!-- ROW 1 — gauche -->
+    <div class="brow">
+      <div class="btrack btrack--l">
+        <img class="b-logo color" src="https://www.prime-agence.fr/images/logos/gladalle.png" alt="G LA DALLE" style="height:55px">
+        <img class="b-logo" src="https://www.prime-agence.fr/images/logos/100crousti.png" alt="100% CROUSTI" style="height:55px">
+        <img class="b-logo" src="https://www.prime-agence.fr/images/logos/djadel-show.png" alt="DJADEL SHOW" style="height:82px">
+        <img class="b-logo" src="https://www.prime-agence.fr/images/logos/pubg.png" alt="PUBG MOBILE" style="height:55px">
+        <img class="b-logo color" src="https://www.prime-agence.fr/images/logos/owari.png" alt="OWARI" style="height:55px">
+        <img class="b-logo color" src="https://www.prime-agence.fr/images/logos/dbc.png" alt="DBC STORE" style="height:77px">
+        <img class="b-logo color" src="https://www.prime-agence.fr/images/logos/bng-immo.png" alt="BNG IMMO" style="height:55px">
+        <img class="b-logo color" src="https://www.prime-agence.fr/images/logos/hmi-house.png" alt="HMI HOUSE" style="height:55px">
+        <!-- duplicate for loop -->
+        <img class="b-logo color" src="https://www.prime-agence.fr/images/logos/gladalle.png" alt="G LA DALLE" style="height:55px">
+        <img class="b-logo" src="https://www.prime-agence.fr/images/logos/100crousti.png" alt="100% CROUSTI" style="height:55px">
+        <img class="b-logo" src="https://www.prime-agence.fr/images/logos/djadel-show.png" alt="DJADEL SHOW" style="height:82px">
+        <img class="b-logo" src="https://www.prime-agence.fr/images/logos/pubg.png" alt="PUBG MOBILE" style="height:55px">
+        <img class="b-logo color" src="https://www.prime-agence.fr/images/logos/owari.png" alt="OWARI" style="height:55px">
+        <img class="b-logo color" src="https://www.prime-agence.fr/images/logos/dbc.png" alt="DBC STORE" style="height:77px">
+        <img class="b-logo color" src="https://www.prime-agence.fr/images/logos/bng-immo.png" alt="BNG IMMO" style="height:55px">
+        <img class="b-logo color" src="https://www.prime-agence.fr/images/logos/hmi-house.png" alt="HMI HOUSE" style="height:55px">
+        <!-- triple for proper loop -->
+        <img class="b-logo color" src="https://www.prime-agence.fr/images/logos/gladalle.png" alt="G LA DALLE" style="height:55px">
+        <img class="b-logo" src="https://www.prime-agence.fr/images/logos/100crousti.png" alt="100% CROUSTI" style="height:55px">
+        <img class="b-logo" src="https://www.prime-agence.fr/images/logos/djadel-show.png" alt="DJADEL SHOW" style="height:82px">
+        <img class="b-logo" src="https://www.prime-agence.fr/images/logos/pubg.png" alt="PUBG MOBILE" style="height:55px">
+      </div>
+    </div>
+    <!-- ROW 2 — droite -->
+    <div class="brow">
+      <div class="btrack btrack--r">
+        <img class="b-logo color" src="https://www.prime-agence.fr/images/logos/paalm.png" alt="PAALM" style="height:55px">
+        <img class="b-logo color" src="https://www.prime-agence.fr/images/logos/black-and-white.png" alt="BLACK & WHITE" style="height:55px">
+        <img class="b-logo color" src="https://www.prime-agence.fr/images/logos/velodrome.png" alt="ORANGE VELODROME" style="height:55px">
+        <img class="b-logo color" src="https://www.prime-agence.fr/images/logos/scene-musicale.png" alt="SCENE MUSICALE" style="height:66px">
+        <img class="b-logo color" src="https://www.prime-agence.fr/images/logos/uniikon.png" alt="UNIIKON" style="height:55px">
+        <img class="b-logo color" src="https://www.prime-agence.fr/images/logos/la-fouine.png" alt="LA FOUINE" style="height:55px">
+        <img class="b-logo color" src="https://www.prime-agence.fr/images/logos/bodys.png" alt="BODYS" style="height:55px">
+        <!-- duplicate -->
+        <img class="b-logo color" src="https://www.prime-agence.fr/images/logos/paalm.png" alt="PAALM" style="height:55px">
+        <img class="b-logo color" src="https://www.prime-agence.fr/images/logos/black-and-white.png" alt="BLACK & WHITE" style="height:55px">
+        <img class="b-logo color" src="https://www.prime-agence.fr/images/logos/velodrome.png" alt="ORANGE VELODROME" style="height:55px">
+        <img class="b-logo color" src="https://www.prime-agence.fr/images/logos/scene-musicale.png" alt="SCENE MUSICALE" style="height:66px">
+        <img class="b-logo color" src="https://www.prime-agence.fr/images/logos/uniikon.png" alt="UNIIKON" style="height:55px">
+        <img class="b-logo color" src="https://www.prime-agence.fr/images/logos/la-fouine.png" alt="LA FOUINE" style="height:55px">
+        <img class="b-logo color" src="https://www.prime-agence.fr/images/logos/bodys.png" alt="BODYS" style="height:55px">
+        <!-- triple -->
+        <img class="b-logo color" src="https://www.prime-agence.fr/images/logos/paalm.png" alt="PAALM" style="height:55px">
+        <img class="b-logo color" src="https://www.prime-agence.fr/images/logos/black-and-white.png" alt="BLACK & WHITE" style="height:55px">
+        <img class="b-logo color" src="https://www.prime-agence.fr/images/logos/velodrome.png" alt="ORANGE VELODROME" style="height:55px">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SERVICES ══════════ -->
+<section id="services">
+  <div class="w">
+    <div class="sv-head fu">
+      <div class="pill"><i></i>Nos services</div>
+      <h2 class="h2 hm">On s'occupe de <em>tout</em></h2>
+      <p class="sv-sub">Concentrez-vous sur votre métier. PRIME gère votre visibilité.</p>
+    </div>
+    <div class="sv-grid">
+
+      <!-- 01 Social Media LIGHT — phones réels -->
+      <div class="sc lt fu" style="min-height:320px">
+        <div class="sc-c">
+          <div class="sc-top">
+            <div class="sc-ico">📱</div>
+            <span class="sc-num">01</span>
+          </div>
+          <h3 class="sc-title">Social Media</h3>
+          <p class="sc-desc">On gère vos Instagram, TikTok, Facebook. Contenu, publications, interactions — votre audience grandit pendant que vous travaillez.</p>
+          <div class="sc-tags">
+            <span class="sc-tag">Instagram</span>
+            <span class="sc-tag">TikTok</span>
+            <span class="sc-tag">Community</span>
+          </div>
+          <div style="margin-top:auto">
+            <div class="sc-stat-v">+340%</div>
+            <div class="sc-stat-l">Engagement moyen</div>
+          </div>
+        </div>
+        <div class="sc-p">
+          <div class="phones">
+            <div class="ph"><img src="https://www.prime-agence.fr/images/flyers/frame-6.jpg" alt="Social media flyer"/></div>
+            <div class="ph"><img src="https://www.prime-agence.fr/images/flyers/frame-7.jpg" alt="Social media flyer"/></div>
+            <div class="ph"><img src="https://www.prime-agence.fr/images/flyers/frame-18.jpg" alt="Social media flyer"/></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02 Publicité DARK -->
+      <div class="sc dk fu" style="min-height:320px">
+        <div class="sc-c">
+          <div class="sc-top">
+            <div class="sc-ico">📈</div>
+            <span class="sc-num">02</span>
+          </div>
+          <h3 class="sc-title">Publicité</h3>
+          <p class="sc-desc">Meta Ads, TikTok Ads, Google Ads — on amène des clients directement dans votre salon, votre boutique, votre site.</p>
+          <div class="sc-tags">
+            <span class="sc-tag">Meta Ads</span>
+            <span class="sc-tag">Google Ads</span>
+            <span class="sc-tag">Retargeting</span>
+          </div>
+          <div style="margin-top:auto">
+            <div class="sc-stat-v">5.2x</div>
+            <div class="sc-stat-l">ROAS moyen</div>
+          </div>
+        </div>
+        <div class="sc-p" style="align-items:center;justify-content:center">
+          <div style="font-family:'Outfit',sans-serif;font-size:7rem;font-weight:900;color:rgba(255,255,255,.07);letter-spacing:-.06em;line-height:1;user-select:none">5.2x</div>
+        </div>
+        <div class="sc-wm">PRIME</div>
+      </div>
+
+      <!-- ROW 03+04 -->
+      <div class="sc-row">
+        <!-- 03 Contenu LIGHT — vraies icônes plateforme -->
+        <div class="sc lt half fu">
+          <div class="sc-c">
+            <div class="sc-top">
+              <div class="sc-ico">🎬</div>
+              <span class="sc-num">03</span>
+            </div>
+            <h3 class="sc-title">Contenu</h3>
+            <p class="sc-desc">Vidéos, photos, Reels, TikToks — du contenu pro qui arrête le scroll et attire de nouveaux clients.</p>
+            <div class="sc-tags">
+              <span class="sc-tag">UGC</span>
+              <span class="sc-tag">Reels</span>
+              <span class="sc-tag">Production</span>
+            </div>
+            <div style="margin-top:12px">
+              <div class="sc-stat-v">+1Md</div>
+              <div class="sc-stat-l">De vues générées</div>
+            </div>
+            <div class="pl-grid" style="margin-top:12px">
+              <div class="pl-item"><img src="https://www.prime-agence.fr/images/contenu/tiktok.png" alt="TikTok"/></div>
+              <div class="pl-item"><img src="https://www.prime-agence.fr/images/contenu/snapchat.png" alt="Snapchat"/></div>
+              <div class="pl-item"><img src="https://www.prime-agence.fr/images/contenu/youtube.jpg" alt="YouTube"/></div>
+              <div class="pl-item"><img src="https://www.prime-agence.fr/images/contenu/facebook.png" alt="Facebook"/></div>
+              <div class="pl-item"><img src="https://www.prime-agence.fr/images/contenu/x-twitter.avif" alt="X"/></div>
+              <div class="pl-item"><img src="https://www.prime-agence.fr/images/contenu/instagram.png" alt="Instagram"/></div>
+              <div class="pl-item"><img src="https://www.prime-agence.fr/images/contenu/ugc.jpeg" alt="UGC"/></div>
+              <div class="pl-item"><img src="https://www.prime-agence.fr/images/contenu/reels.jpg" alt="Reels"/></div>
+              <div class="pl-item"><img src="https://www.prime-agence.fr/images/contenu/shorts.png" alt="Shorts"/></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 04 Site & Marque DARK — vraies icônes tech -->
+        <div class="sc dk half fu d1">
+          <div class="sc-c">
+            <div class="sc-top">
+              <div class="sc-ico">🌐</div>
+              <span class="sc-num">04</span>
+            </div>
+            <h3 class="sc-title">Site & Marque</h3>
+            <p class="sc-desc">Votre site internet professionnel + identité visuelle complète. Vos clients vous trouvent et vous font confiance.</p>
+            <div class="sc-tags">
+              <span class="sc-tag">Web Design</span>
+              <span class="sc-tag">Branding</span>
+              <span class="sc-tag">SEO Local</span>
+            </div>
+            <div style="margin-top:12px">
+              <div class="sc-stat-v">+180%</div>
+              <div class="sc-stat-l">De leads en plus</div>
+            </div>
+            <div class="pl-grid" style="margin-top:12px">
+              <div class="pl-item"><img src="https://www.prime-agence.fr/images/tech/shopify.png" alt="Shopify"/></div>
+              <div class="pl-item"><img src="https://www.prime-agence.fr/images/tech/wordpress.png" alt="WordPress"/></div>
+              <div class="pl-item"><img src="https://www.prime-agence.fr/images/tech/react.png" alt="React"/></div>
+              <div class="pl-item"><img src="https://www.prime-agence.fr/images/tech/html.png" alt="HTML5"/></div>
+              <div class="pl-item"><img src="https://www.prime-agence.fr/images/tech/css.png" alt="CSS3"/></div>
+            </div>
+          </div>
+          <div class="sc-wm">PRIME</div>
+        </div>
+      </div>
+
+      <!-- 05 Influence & UGC LIGHT — vraies vidéos -->
+      <div class="sc lt fu" style="min-height:320px">
+        <div class="sc-c">
+          <div class="sc-top">
+            <div class="sc-ico">⭐</div>
+            <span class="sc-num">05</span>
+          </div>
+          <h3 class="sc-title">Influence & UGC</h3>
+          <p class="sc-desc">On connecte votre marque avec les bons créateurs. Contenu authentique qui convertit, partenariats qui font parler.</p>
+          <div class="sc-tags">
+            <span class="sc-tag">Influenceurs</span>
+            <span class="sc-tag">UGC</span>
+            <span class="sc-tag">Collaborations</span>
+          </div>
+          <div style="margin-top:auto">
+            <div class="sc-stat-v">x3</div>
+            <div class="sc-stat-l">Taux de conversion</div>
+          </div>
+        </div>
+        <div class="sc-p">
+          <div class="phones" style="min-height:240px">
+            <div class="vph" style="left:5%">
+              <video src="https://www.prime-agence.fr/videos/ugc1.mp4" autoplay loop muted playsinline></video>
+            </div>
+            <div class="vph" style="left:50%;transform:translateX(-50%) rotate(2deg) translateY(-10px)">
+              <video src="https://www.prime-agence.fr/videos/ugc2.mp4" autoplay loop muted playsinline></video>
+            </div>
+            <div class="vph" style="right:5%">
+              <video src="https://www.prime-agence.fr/videos/ugc3.mp4" autoplay loop muted playsinline></video>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ RESULTS ══════════ -->
+<section id="results">
+  <div class="w">
+    <div style="margin-bottom:56px" class="fu">
+      <div class="pill"><i></i>Résultats</div>
+      <h2 class="h2 hm">Des résultats <em>concrets</em></h2>
+    </div>
+    <div class="rc">
+      <div class="rcard dk fu">
+        <div class="rc-big">x2</div>
+        <div class="rc-lbl">Chiffre d'affaires</div>
+        <p class="rc-q">"PRIME m'ont appelé, ils m'ont proposé une stratégie marketing en ligne et de là ils m'ont accompagné sur tout. J'ai quasiment doublé mon chiffre d'affaires."</p>
+        <div class="rc-bot">
+          <div class="rc-av"><div class="rc-ava">K</div><div><div class="rc-name">Karim D.</div><div class="rc-role">Restaurateur</div></div></div>
+          <div class="rc-stars">★★★★★</div>
+        </div>
+        <div class="rc-wm">PRIME</div>
+      </div>
+      <div class="rcard lt fu d1">
+        <div class="rc-big">+340%</div>
+        <div class="rc-lbl">Nouveaux clients</div>
+        <p class="rc-q">"J'avais même pas de page Instagram pour le salon. Les gars de PRIME ont tout géré de A à Z et maintenant j'ai des clients qui viennent de villes à côté juste parce qu'ils m'ont vu sur TikTok."</p>
+        <div class="rc-bot">
+          <div class="rc-av"><div class="rc-ava">S</div><div><div class="rc-name">Samira B.</div><div class="rc-role">Salon de beauté</div></div></div>
+          <div class="rc-stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="rcard dk fu d2">
+        <div class="rc-big">x∞</div>
+        <div class="rc-lbl">Appels entrants</div>
+        <p class="rc-q">"Ça faisait 10 ans que je faisais que du bouche-à-oreille. Ils ont lancé les pubs, le site, les réseaux et là le téléphone il a pas arrêté de sonner."</p>
+        <div class="rc-bot">
+          <div class="rc-av"><div class="rc-ava">M</div><div><div class="rc-name">Mohamed R.</div><div class="rc-role">Artisan plombier</div></div></div>
+          <div class="rc-stars">★★★★★</div>
+        </div>
+        <div class="rc-wm">PRIME</div>
+      </div>
+      <div class="rcard lt fu d3">
+        <div class="rc-big">+300%</div>
+        <div class="rc-lbl">Réservations</div>
+        <p class="rc-q">"PRIME m'ont fait un site, des vidéos, des pubs ciblées et maintenant j'ai des gens qui traversent la ville pour venir manger chez nous. Ils répondent direct quand t'as une question."</p>
+        <div class="rc-bot">
+          <div class="rc-av"><div class="rc-ava">Y</div><div><div class="rc-name">Yassine A.</div><div class="rc-role">Gérant de restaurant</div></div></div>
+          <div class="rc-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ INTEGRATIONS ══════════ -->
+<section id="integrations">
+  <div class="int-bg"></div>
+  <div class="w">
+    <div class="pill wh fu" style="margin:0 auto 20px;width:fit-content"><i></i>Intégrations</div>
+    <h2 class="h2 hm int-title fu d1">On se connecte à <em>tout</em></h2>
+    <p class="int-desc fu d2">Vos outils préférés, connectés à votre écosystème. Paiements, CRM, booking, analytics — tout communique.</p>
+
+    <div class="int-rows fu d2">
+      <div class="int-fl"></div><div class="int-fr"></div>
+      <!-- Row 1 -->
+      <div style="overflow:hidden">
+        <div class="int-tr int-tr--l">
+          <div class="ic"><div class="ic-dot" style="background:#635BFF;box-shadow:0 0 8px #635BFF40"></div><span>Stripe</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#95BF47;box-shadow:0 0 8px #95BF4740"></div><span>Shopify</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#003087;box-shadow:0 0 8px #00308740"></div><span>PayPal</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#006BFF;box-shadow:0 0 8px #006BFF40"></div><span>Calendly</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#784B34;box-shadow:0 0 8px #784B3440"></div><span>Planity</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#0C6EFC;box-shadow:0 0 8px #0C6EFC40"></div><span>Wix</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#FF7A59;box-shadow:0 0 8px #FF7A5940"></div><span>HubSpot</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#FFE01B;box-shadow:0 0 8px #FFE01B40"></div><span>Mailchimp</span></div>
+          <!-- dup -->
+          <div class="ic"><div class="ic-dot" style="background:#635BFF;box-shadow:0 0 8px #635BFF40"></div><span>Stripe</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#95BF47;box-shadow:0 0 8px #95BF4740"></div><span>Shopify</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#003087;box-shadow:0 0 8px #00308740"></div><span>PayPal</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#006BFF;box-shadow:0 0 8px #006BFF40"></div><span>Calendly</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#784B34;box-shadow:0 0 8px #784B3440"></div><span>Planity</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#0C6EFC;box-shadow:0 0 8px #0C6EFC40"></div><span>Wix</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#FF7A59;box-shadow:0 0 8px #FF7A5940"></div><span>HubSpot</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#FFE01B;box-shadow:0 0 8px #FFE01B40"></div><span>Mailchimp</span></div>
+        </div>
+      </div>
+      <!-- Row 2 -->
+      <div style="overflow:hidden">
+        <div class="int-tr int-tr--r">
+          <div class="ic"><div class="ic-dot" style="background:#FF4A00;box-shadow:0 0 8px #FF4A0040"></div><span>Zapier</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#4A154B;box-shadow:0 0 8px #4A154B40"></div><span>Slack</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#000;box-shadow:0 0 8px rgba(0,0,0,.4)"></div><span>Notion</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#F9AB00;box-shadow:0 0 8px #F9AB0040"></div><span>Google Analytics</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#1DB954;box-shadow:0 0 8px #1DB95440"></div><span>Klaviyo</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#6161FF;box-shadow:0 0 8px #6161FF40"></div><span>Monday.com</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#188AF5;box-shadow:0 0 8px #188AF540"></div><span>GoHighLevel</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#000;box-shadow:0 0 8px rgba(0,0,0,.4)"></div><span>Squarespace</span></div>
+          <!-- dup -->
+          <div class="ic"><div class="ic-dot" style="background:#FF4A00;box-shadow:0 0 8px #FF4A0040"></div><span>Zapier</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#4A154B;box-shadow:0 0 8px #4A154B40"></div><span>Slack</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#000;box-shadow:0 0 8px rgba(0,0,0,.4)"></div><span>Notion</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#F9AB00;box-shadow:0 0 8px #F9AB0040"></div><span>Google Analytics</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#1DB954;box-shadow:0 0 8px #1DB95440"></div><span>Klaviyo</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#6161FF;box-shadow:0 0 8px #6161FF40"></div><span>Monday.com</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#188AF5;box-shadow:0 0 8px #188AF540"></div><span>GoHighLevel</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#000;box-shadow:0 0 8px rgba(0,0,0,.4)"></div><span>Squarespace</span></div>
+        </div>
+      </div>
+      <!-- Row 3 -->
+      <div style="overflow:hidden">
+        <div class="int-tr int-tr--l3">
+          <div class="ic"><div class="ic-dot" style="background:#00A1E0;box-shadow:0 0 8px #00A1E040"></div><span>Salesforce</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#08A742;box-shadow:0 0 8px #08A74240"></div><span>Pipedrive</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#004CFF;box-shadow:0 0 8px #004CFF40"></div><span>ActiveCampaign</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#262627;box-shadow:0 0 8px #26262740"></div><span>Typeform</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#143059;box-shadow:0 0 8px #14305940"></div><span>Hootsuite</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#59C9A5;box-shadow:0 0 8px #59C9A540"></div><span>Sprout Social</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#006AFF;box-shadow:0 0 8px #006AFF40"></div><span>Square</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#107ACA;box-shadow:0 0 8px #107ACA40"></div><span>Doctolib</span></div>
+          <!-- dup -->
+          <div class="ic"><div class="ic-dot" style="background:#00A1E0;box-shadow:0 0 8px #00A1E040"></div><span>Salesforce</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#08A742;box-shadow:0 0 8px #08A74240"></div><span>Pipedrive</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#004CFF;box-shadow:0 0 8px #004CFF40"></div><span>ActiveCampaign</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#262627;box-shadow:0 0 8px #26262740"></div><span>Typeform</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#143059;box-shadow:0 0 8px #14305940"></div><span>Hootsuite</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#59C9A5;box-shadow:0 0 8px #59C9A540"></div><span>Sprout Social</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#006AFF;box-shadow:0 0 8px #006AFF40"></div><span>Square</span></div>
+          <div class="ic"><div class="ic-dot" style="background:#107ACA;box-shadow:0 0 8px #107ACA40"></div><span>Doctolib</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="int-stats fu d3">
+      <div class="int-st"><div class="int-st-v">30+</div><div class="int-st-l">Intégrations</div></div>
+      <div class="int-st"><div class="int-st-v">24h</div><div class="int-st-l">Setup complet</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PROCESS ══════════ -->
+<section id="process">
+  <div class="w">
+    <div class="pr-head fu">
+      <div class="pill" style="margin:0 auto 20px;width:fit-content"><i></i>Notre process</div>
+      <h2 class="h2 hm">Comment on travaille</h2>
+      <p class="pr-desc">Simple, rapide et transparent. On vous accompagne de A à Z.</p>
+    </div>
+    <div class="pr-steps">
+      <div class="ps fu">
+        <div class="ps-dot"></div>
+        <div class="ps-bgn">01</div>
+        <div class="ps-inner">
+          <div class="ps-n">Étape 01</div>
+          <h3 class="ps-t">Audit Gratuit</h3>
+          <p class="ps-p">On analyse votre présence en ligne, vos concurrents et vos opportunités. Vous recevez un plan d'action clair avec des objectifs concrets pour votre business.</p>
+          <div class="ps-tags"><span class="ps-tag">Analyse complète</span><span class="ps-tag">Plan d'action</span><span class="ps-tag">Objectifs concrets</span></div>
+        </div>
+      </div>
+      <div class="ps fu d1">
+        <div class="ps-dot"></div>
+        <div class="ps-bgn">02</div>
+        <div class="ps-inner">
+          <div class="ps-n">Étape 02</div>
+          <h3 class="ps-t">Mise en place</h3>
+          <p class="ps-p">Campagnes, contenu, site — on s'occupe de tout. Vous avez un interlocuteur dédié qui vous accompagne et vous explique chaque étape en toute transparence.</p>
+          <div class="ps-tags"><span class="ps-tag">Tout est géré</span><span class="ps-tag">Interlocuteur dédié</span><span class="ps-tag">Suivi en temps réel</span></div>
+        </div>
+      </div>
+      <div class="ps fu d2">
+        <div class="ps-dot"></div>
+        <div class="ps-bgn">03</div>
+        <div class="ps-inner">
+          <div class="ps-n">Étape 03</div>
+          <h3 class="ps-t">Résultats & Croissance</h3>
+          <p class="ps-p">Les premiers résultats arrivent, on optimise ce qui marche et on accélère. Vous suivez tout depuis votre dashboard et on reste disponible à tout moment.</p>
+          <div class="ps-tags"><span class="ps-tag">Résultats mesurables</span><span class="ps-tag">Optimisation continue</span><span class="ps-tag">Disponibilité totale</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CONTACT ══════════ -->
+<section id="contact">
+  <div class="w">
+    <div class="co-card fu">
+      <div class="pill" style="margin:0 auto 20px;width:fit-content"><i></i>Contact</div>
+      <h2 class="co-title">Prêt à grandir&nbsp;?</h2>
+      <p class="co-desc">Prenez RDV avec l'équipe PRIME. Audit gratuit, plan d'action concret en 30 min.</p>
+      <form onsubmit="handleSubmit(event)">
+        <div class="co-row">
+          <input class="inp" type="email" placeholder="votre@email.com" required/>
+          <span class="co-or">ou</span>
+          <input class="inp" type="tel" placeholder="06 12 34 56 78"/>
+        </div>
+        <button type="submit" class="btn-sub">Recevoir mon audit gratuit →</button>
+        <p class="co-note">Aucun engagement. On vous recontacte pour planifier votre audit.</p>
+      </form>
+      <div class="or-l"><span>ou</span></div>
+      <button class="btn-wa" onclick="window.open('https://wa.me/33600000000','_blank')">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Écrire sur WhatsApp
+      </button>
+      <div class="badges">
+        <div class="badge"><span class="badge-ck">✓</span><span class="badge-t">Audit gratuit</span><span class="badge-s">Analyse complète</span></div>
+        <div class="badge"><span class="badge-ck">✓</span><span class="badge-t">Plan d'action</span><span class="badge-s">Stratégie personnalisée</span></div>
+        <div class="badge"><span class="badge-ck">✓</span><span class="badge-t">Sans engagement</span><span class="badge-s">Résultats ou rien</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="ft-wm" aria-hidden="true"><span>PRIME</span></div>
+  <div class="w">
+    <div class="ft-logo">
+      <svg viewBox="0 0 24 24"><path d="M3 3h8.5C14.99 3 17 5.01 17 7.5S14.99 12 11.5 12H7v9H3V3zm4 5.5h4.5c.83 0 1.5-.67 1.5-1.5S12.33 5.5 11.5 5.5H7V8.5z"/></svg>
+      PRIME
+    </div>
+    <p class="ft-tag">L'excellence digitale, simplement.</p>
+    <div class="ft-div"></div>
+    <ul class="ft-nav">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#results">Résultats</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#" class="ft-ig" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+    </a>
+    <p class="ft-copy">© 2026 PRIME AGENCE. Tous droits réservés.</p>
+  </div>
+</footer>
+
+<script>
+  // Fade up on scroll
+  const io = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting) x.target.classList.add('v') }), {threshold:.08,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.fu').forEach(el => io.observe(el));
+  setTimeout(() => document.querySelectorAll('#hero .fu').forEach(el => el.classList.add('v')), 80);
+
+  // Form
+  function handleSubmit(e){
+    e.preventDefault();
+    const b = e.target.querySelector('.btn-sub');
+    b.textContent = '✓ Envoyé — on vous recontacte bientôt !';
+    b.style.background = '#22c55e'; b.disabled = true;
+  }
+</script>
+</body>
+</html>
